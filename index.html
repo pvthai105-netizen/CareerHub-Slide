@@ -1,0 +1,1163 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerHub - Báo Cáo Dự Án Tốt Nghiệp / Thực Tập (Nhóm 4 - 15 Slides)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/slide.css">
+</head>
+<body>
+
+  <!-- STAGE 16:9 VIEWPORT WRAPPER -->
+  <div id="presentation-stage">
+    <div class="slide-deck">
+
+      <!-- ====================================================================
+           SLIDE 01: COVER (Đồng đều vai trò 6 thành viên)
+           ==================================================================== -->
+      <section class="slide active" id="slide-1">
+        <div class="bg-glow-purple" style="top: -100px; left: -100px;"></div>
+        <div class="bg-glow-cyan" style="bottom: -50px; right: -50px;"></div>
+
+        <div class="cover-layout">
+          <div class="cover-left">
+            <img src="assets/img/logo_white.png" alt="CareerHub Logo" class="cover-logo" onerror="this.src='assets/img/logo.png'">
+            <div class="slide-badge">BÁO CÁO DỰ ÁN THỰC TẬP TỐT NGHIỆP · SPRINT 3</div>
+            <h1 class="cover-h1">
+              Nền Tảng Tuyển Dụng Sinh Viên <span class="grad">CareerHub</span>
+            </h1>
+            <p class="cover-tagline">
+              Hệ thống kết nối việc làm thêm & thực tập số hóa toàn diện: từ tìm kiếm thông minh, nộp hồ sơ, quản trị phân quyền đa tầng đến tích hợp trợ lý AI.
+            </p>
+
+            <div class="cover-meta">
+              <div class="meta-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Đơn vị: <strong>RikkeiLab - Nhóm 4</strong></span>
+              </div>
+              <div class="meta-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Thời lượng: <strong>20 Phút</strong></span>
+              </div>
+              <div class="meta-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>Công nghệ: <strong>FastAPI · MySQL · RESTful API</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Roster Card: Toàn bộ 6 thành viên đều có phân công tóm tắt rõ ràng -->
+          <div class="cover-right">
+            <div class="roster-card">
+              <div class="roster-header">
+                <div class="roster-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>THÀNH VIÊN VÀ NHIỆM VỤ DỰ ÁN</span>
+                </div>
+                <span class="slide-badge" style="margin: 0; padding: 2px 8px; font-size: 10px;">6 THÀNH VIÊN</span>
+              </div>
+
+              <div class="member-list">
+                <div class="member-item is-leader" data-theory="auth" title="Nhấn để xem lý thuyết & kiến trúc Auth, RBAC">
+                  <div class="member-name">
+                    <span>Phạm Văn Thái</span>
+                    <span class="leader-tag">Leader</span>
+                  </div>
+                  <span class="member-role">Xác thực Auth, RBAC, Admin & Deploy</span>
+                </div>
+
+                <div class="member-item" data-theory="jobs" title="Nhấn để xem lý thuyết Quản lý Jobs & Scheduler">
+                  <div class="member-name">
+                    <span>Vũ Quang Việt</span>
+                  </div>
+                  <span class="member-role">Quản lý tin tuyển dụng & Cronjob đóng tin</span>
+                </div>
+
+                <div class="member-item" data-theory="profiles" title="Nhấn để xem lý thuyết Mô hình 1-1 Profile">
+                  <div class="member-name">
+                    <span>Vũ Nhất Thống</span>
+                  </div>
+                  <span class="member-role">Hồ sơ ứng viên, DN & Dashboard phân tích</span>
+                </div>
+
+                <div class="member-item" data-theory="applications" title="Nhấn để xem lý thuyết Unique Constraint & Ứng tuyển">
+                  <div class="member-name">
+                    <span>Mai Trọng Doanh</span>
+                  </div>
+                  <span class="member-role">Đơn ứng tuyển & Rà soát bảo mật hệ thống</span>
+                </div>
+
+                <div class="member-item" data-theory="notifications" title="Nhấn để xem lý thuyết Hệ thống Thông báo">
+                  <div class="member-name">
+                    <span>Đặng Thị Thu Cúc</span>
+                  </div>
+                  <span class="member-role">Thông báo Realtime & Luồng nộp hồ sơ</span>
+                </div>
+
+                <div class="member-item" data-theory="ai" title="Nhấn để xem lý thuyết Tích hợp AI Gemini & CV Parser">
+                  <div class="member-name">
+                    <span>Nguyễn Phạm Hoàng Trung</span>
+                  </div>
+                  <span class="member-role">Trợ lý AI Gemini & Phân tích CV thông minh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 02: BÀI TOÁN THỊ TRƯỜNG & LÝ DO CHỌN ĐỀ TÀI
+           ==================================================================== -->
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <div class="slide-badge">01 · PROBLEM STATEMENT</div>
+          <h2 class="slide-title">Khoảng Cách Giữa Sinh Viên IT & Doanh Nghiệp Tuyển Dụng</h2>
+          <p class="slide-subtitle">Thực trạng thị trường lao động trẻ và động lực thúc đẩy phát triển hệ thống CareerHub</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="pain-grid">
+            <div class="pain-card accent-red interactive-card">
+              <div class="pain-icon">🎓</div>
+              <h3>Nỗi Đau Của Sinh Viên</h3>
+              <p>Khó tìm được vị trí thực tập / part-time đúng chuyên ngành IT. Các tin trên mạng xã hội rải rác, mô tả mù mờ, không minh bạch về đãi ngộ và lộ trình đào tạo.</p>
+              <div class="pain-stats">
+                <span class="num">72%</span>
+                <span class="desc">sinh viên bối rối khi tìm nơi thực tập đầu đời</span>
+              </div>
+            </div>
+
+            <div class="pain-card accent-amber interactive-card">
+              <div class="pain-icon">🏢</div>
+              <h3>Thách Thức Của Doanh Nghiệp</h3>
+              <p>Mất nhiều thời gian phân loại hồ sơ rác, quản lý trạng thái tuyển dụng thủ công qua email/Excel. Khó tiếp cận nguồn ứng viên đúng cam kết chất lượng.</p>
+              <div class="pain-stats">
+                <span class="num">3.5x</span>
+                <span class="desc">thời gian xử lý khi không có hệ thống quản lý tập trung</span>
+              </div>
+            </div>
+
+            <div class="pain-card accent-purple interactive-card">
+              <div class="pain-icon">🛡️</div>
+              <h3>Vấn Đề Quản Trị & Tin Ảo</h3>
+              <p>Thiếu cơ chế xác minh tư cách pháp nhân của nhà tuyển dụng và kiểm duyệt nội dung bài đăng, dẫn đến rủi ro lừa đảo việc làm sinh viên.</p>
+              <div class="pain-stats">
+                <span class="num">100%</span>
+                <span class="desc">tin cần được kiểm duyệt chặt chẽ trước khi công khai</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mission-banner">
+            <div>
+              <strong>🎯 Sứ Mệnh CareerHub:</strong>
+              <span> Xây dựng sàn kết nối việc làm sinh viên <strong>minh bạch</strong>, <strong>bảo mật cao</strong>, tối ưu thao tác ứng tuyển và quản lý vòng đời tuyển dụng.</span>
+            </div>
+            <div class="meta-pill" style="border-color: #a78bfa; background: rgba(89,78,167,0.3);">
+              <span>Mô Hình 3 Trụ Cột</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 03: HỆ SINH THÁI 3 VAI TRÒ (STUDENT - EMPLOYER - ADMIN)
+           ==================================================================== -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div class="slide-badge">02 · SYSTEM ECOSYSTEM</div>
+          <h2 class="slide-title">Hệ Sinh Thái 3 Trụ Cột Người Dùng Độc Lập</h2>
+          <p class="slide-subtitle">Một nền tảng đáp ứng đồng thời và tách biệt nhu cầu nghiệp vụ của 3 đối tượng</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="ecosystem-grid">
+            <div class="eco-col interactive-card">
+              <div class="eco-header">
+                <div class="eco-avatar student">👨‍🎓</div>
+                <div class="eco-header-text">
+                  <h3>Sinh Viên / Ứng Viên</h3>
+                  <span>Role: student</span>
+                </div>
+              </div>
+              <ul class="eco-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Tìm kiếm việc làm đa tiêu chí (Mức lương, địa điểm, hình thức).</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Nộp đơn ứng tuyển trực tuyến & đính kèm file CV.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Theo dõi trạng thái đơn nộp qua biểu đồ Doughnut Chart.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Lưu tin yêu thích (Saved Jobs) & Chatbot tư vấn định hướng.</span>
+                </li>
+              </ul>
+              <div class="eco-footer">home.html · student_dashboard.html</div>
+            </div>
+
+            <div class="eco-col interactive-card">
+              <div class="eco-header">
+                <div class="eco-avatar employer">🏢</div>
+                <div class="eco-header-text">
+                  <h3>Nhà Tuyển Dụng</h3>
+                  <span>Role: employer</span>
+                </div>
+              </div>
+              <ul class="eco-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Quản lý hồ sơ công ty (Mã số thuế, địa chỉ, website, logo).</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Đăng tin tuyển dụng (DRAFT) & kiểm soát vòng đời tin đăng.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Duyệt hồ sơ (Pending &rarr; Interview &rarr; Accepted / Rejected).</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Thống kê số lượng ứng viên theo từng chiến dịch tuyển dụng.</span>
+                </li>
+              </ul>
+              <div class="eco-footer">employer_dashboard.html · job_post.html</div>
+            </div>
+
+            <div class="eco-col interactive-card">
+              <div class="eco-header">
+                <div class="eco-avatar admin">⚡</div>
+                <div class="eco-header-text">
+                  <h3>Quản Trị Viên (Admin)</h3>
+                  <span>Role: admin</span>
+                </div>
+              </div>
+              <ul class="eco-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Quản lý toàn bộ người dùng (Tìm kiếm, xem thông tin chi tiết).</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Khóa / Mở khóa tài khoản ngay lập tức khi phát hiện vi phạm.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Kiểm duyệt tin tuyển dụng (Phê duyệt DRAFT &rarr; ACTIVE).</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Ẩn tin vi phạm tức thì & tự động đóng tin quá hạn bằng Cronjob.</span>
+                </li>
+              </ul>
+              <div class="eco-footer">admin.html (2 Tabs nghiệp vụ)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 04: KIẾN TRÚC TỔNG THỂ & TECH STACK
+           ==================================================================== -->
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <div class="slide-badge">03 · SYSTEM ARCHITECTURE</div>
+          <h2 class="slide-title">Mô Hình Kiến Trúc Hệ Thống & Tech Stack</h2>
+          <p class="slide-subtitle">Thiết kế phân tách rõ ràng giữa giao diện Client và hạ tầng Backend RESTful API</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; height: 100%; align-items: center;">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                  <strong style="color: #fff;">🖥️ Client Presentation (Frontend)</strong>
+                  <span class="meta-pill" style="font-size: 11px;">Vanilla JS · Figma Design</span>
+                </div>
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.45;">
+                  HTML5, Modern CSS (Grid/Flexbox/Design Tokens), Vanilla JS. Tích hợp module <code>AuthGuard</code> và <code>apiFetch</code> wrapper tự động gắn JWT Bearer token.
+                </p>
+              </div>
+
+              <div style="text-align: center; color: var(--accent); font-size: 16px; font-weight: bold;">
+                ↓ HTTPS / JSON Payload (JWT Bearer Auth) ↑
+              </div>
+
+              <div class="interactive-card" style="background: rgba(89,78,167,0.15); border: 1px solid rgba(167,139,250,0.3); border-radius: 12px; padding: 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                  <strong style="color: #a78bfa;">⚡ Application Server (FastAPI Backend)</strong>
+                  <span class="meta-pill" style="font-size: 11px; color: #38bdf8;">Python 3.14 · Uvicorn</span>
+                </div>
+                <p style="font-size: 12px; color: #cbd5e1; line-height: 1.45;">
+                  11 API Routers độc lập, Dependency Injection (deps.py), Pydantic Schemas validate dữ liệu 2 chiều, Bcrypt security & APScheduler tự động đóng tin quá hạn.
+                </p>
+              </div>
+
+              <div style="text-align: center; color: var(--accent); font-size: 16px; font-weight: bold;">
+                ↓ SQLAlchemy ORM (Connection Pool) ↑
+              </div>
+
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                  <strong style="color: #fff;">🗄️ Database & Cloud Infrastructure</strong>
+                  <span class="meta-pill" style="font-size: 11px;">MySQL 8.0 · Render</span>
+                </div>
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.45;">
+                  MySQL 8.0 lưu trữ 9 bảng dữ liệu quan hệ, Cascade Foreign Keys, Composite Indexes tối ưu tốc độ đọc + Triển khai public trên nền tảng Render PaaS.
+                </p>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="roster-card" style="padding: 18px;">
+                <h4 style="font-size: 14px; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span>🛠️ Bảng Công Nghệ Sử Dụng (Tech Stack)</span>
+                </h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                  <div class="member-item"><div><strong>FastAPI</strong><br><span style="font-size: 11px; color: var(--text-muted);">Web Framework hiệu năng cao</span></div></div>
+                  <div class="member-item"><div><strong>SQLAlchemy</strong><br><span style="font-size: 11px; color: var(--text-muted);">ORM thao tác Database</span></div></div>
+                  <div class="member-item"><div><strong>PyJWT & Bcrypt</strong><br><span style="font-size: 11px; color: var(--text-muted);">Mã hóa & Quản lý phiên</span></div></div>
+                  <div class="member-item"><div><strong>MySQL 8.0</strong><br><span style="font-size: 11px; color: var(--text-muted);">Hệ quản trị CSDL quan hệ</span></div></div>
+                  <div class="member-item"><div><strong>APScheduler</strong><br><span style="font-size: 11px; color: var(--text-muted);">Cronjob chạy tác vụ ngầm</span></div></div>
+                  <div class="member-item"><div><strong>Google Gemini</strong><br><span style="font-size: 11px; color: var(--text-muted);">AI tư vấn & Phân tích CV</span></div></div>
+                </div>
+              </div>
+
+              <div class="mission-banner" style="background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.3);">
+                <div>
+                  <strong style="color: #38bdf8;">🌐 Public Production URL:</strong>
+                  <br>
+                  <a href="https://careerhub-zcbm.onrender.com" target="_blank" style="color: #fff; font-family: var(--font-mono); font-size: 12.5px; text-decoration: underline;">https://careerhub-zcbm.onrender.com</a>
+                </div>
+                <span class="badge-fixed">Render Live</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 05: CẤU TRÚC PHÂN TẦNG NGHIỆP VỤ (CLEAN LAYERING)
+           ==================================================================== -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div class="slide-badge">04 · BACKEND ARCHITECTURE</div>
+          <h2 class="slide-title">Cấu Trúc Tầng Nghiệp Vụ Chuyên Sâu (Clean Architecture)</h2>
+          <p class="slide-subtitle">Nguyên tắc tách biệt trách nhiệm (Separation of Concerns) – Nhấn vào từng tầng để xem code</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="arch-container">
+            <div class="layer-stack">
+              <div class="layer-box active-layer" data-layer="router">
+                <div class="layer-left">
+                  <span class="layer-num">L1</span>
+                  <div>
+                    <div class="layer-name">Router Layer (HTTP Endpoints)</div>
+                    <div class="layer-desc">auth.py, admin_router.py, job_router.py...</div>
+                  </div>
+                </div>
+                <span class="layer-files">11 Routers</span>
+              </div>
+
+              <div class="layer-box" data-layer="deps">
+                <div class="layer-left">
+                  <span class="layer-num">L2</span>
+                  <div>
+                    <div class="layer-name">Security & RBAC Layer (Middleware)</div>
+                    <div class="layer-desc">deps.py, security.py (Verify Token & Roles)</div>
+                  </div>
+                </div>
+                <span class="layer-files">FastAPI Depends</span>
+              </div>
+
+              <div class="layer-box" data-layer="service">
+                <div class="layer-left">
+                  <span class="layer-num">L3</span>
+                  <div>
+                    <div class="layer-name">Service Layer (Nghiệp Vụ Cốt Lõi)</div>
+                    <div class="layer-desc">admin_services.py, job_services.py...</div>
+                  </div>
+                </div>
+                <span class="layer-files">Pure Logic</span>
+              </div>
+
+              <div class="layer-box" data-layer="model">
+                <div class="layer-left">
+                  <span class="layer-num">L4</span>
+                  <div>
+                    <div class="layer-name">Data Model & ORM Layer</div>
+                    <div class="layer-desc">SQLAlchemy Entities & Schema Pydantic</div>
+                  </div>
+                </div>
+                <span class="layer-files">9 Models</span>
+              </div>
+
+              <div class="layer-box" data-layer="db">
+                <div class="layer-left">
+                  <span class="layer-num">L5</span>
+                  <div>
+                    <div class="layer-name">Database Persistence Layer</div>
+                    <div class="layer-desc">MySQL Database, Foreign Keys, Transactions</div>
+                  </div>
+                </div>
+                <span class="layer-files">MySQL 8.0</span>
+              </div>
+            </div>
+
+            <div class="arch-detail-card">
+              <div>
+                <span class="slide-badge" style="margin-bottom: 6px;">INTERACTIVE INSPECTOR</span>
+                <h3 id="arch-layer-title" style="font-size: 17px; color: #fff; margin-bottom: 6px;">
+                  Tầng 1: Router Layer (FastAPI Routers)
+                </h3>
+                <p id="arch-layer-desc" style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                  Tiếp nhận HTTP Request từ client, định tuyến URL (/api/auth, /api/jobs...), kiểm tra cấu trúc dữ liệu đầu vào thông qua Pydantic Schema.
+                </p>
+              </div>
+
+              <pre class="detail-code-block"><code id="arch-layer-code">@router.post("/login", response_model=TokenResponse)
+def login(data: LoginRequest, db: Session = Depends(get_db)):
+    # 1. Nhận data từ request
+    # 2. Ủy quyền xác thực & cấp JWT
+    return auth_service.login(data, db)</code></pre>
+
+              <div style="margin-top: 12px; font-size: 11px; color: var(--accent);">
+                💡 <em>Click vào từng tầng ở cột bên trái để thay đổi minh họa và phân tích logic.</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 06: ERD DATABASE - TRỰC QUAN TỰ VẼ 9 BẢNG BẰNG HTML/CSS/SVG SIÊU NÉT
+           ==================================================================== -->
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <div class="slide-badge">05 · DATABASE DESIGN</div>
+          <h2 class="slide-title">Sơ Đồ Thực Thể Quan Hệ (ERD - 9 Bảng Chuẩn Hóa)</h2>
+          <p class="slide-subtitle">Mô hình thực tế từ MySQL Workbench với bảng `users` làm hạt nhân trung tâm (Nhấp vào ảnh để phóng to toàn màn hình)</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="erd-split">
+            <div class="erd-image-viewer" id="erd-image-viewer" title="Nhấp chuột vào ảnh để phóng to toàn màn hình">
+              <img src="assets/img/erd_mysql.jpg" alt="CareerHub MySQL ERD Diagram">
+              <div class="erd-zoom-hint">🔍 Nhấp vào ảnh để xem chi tiết toàn màn hình</div>
+            </div>
+
+            <div class="erd-table-list">
+              <div class="erd-table-pill" data-theory="auth" style="border-left: 3px solid #38bdf8;" title="Nhấn để xem chi tiết lý thuyết bảng users">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">1. users (Bảng Hạt Nhân)</span>
+                  <span class="erd-table-rel" style="color: #38bdf8;">Central Model</span>
+                </div>
+                <div class="erd-table-desc">Email, hashed_password (bcrypt), role (student/employer/admin), is_locked.</div>
+              </div>
+
+              <div class="erd-table-pill" data-theory="profiles" title="Nhấn để xem chi tiết lý thuyết bảng profile">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">2. employers_profile</span>
+                  <span class="erd-table-rel">1 - 1 users</span>
+                </div>
+                <div class="erd-table-desc">Hồ sơ công ty, website, hotline, địa chỉ, logo_url, tax_code.</div>
+              </div>
+
+              <div class="erd-table-pill" data-theory="profiles" title="Nhấn để xem chi tiết lý thuyết bảng profile">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">3. students_profile</span>
+                  <span class="erd-table-rel">1 - 1 users</span>
+                </div>
+                <div class="erd-table-desc">Họ tên, trường ĐH, chuyên ngành, kỹ năng, nguyện vọng part-time/intern.</div>
+              </div>
+
+              <div class="erd-table-pill" data-theory="jobs" title="Nhấn để xem chi tiết lý thuyết bảng jobs">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">4. jobs (Tin Tuyển Dụng)</span>
+                  <span class="erd-table-rel">N - 1 users</span>
+                </div>
+                <div class="erd-table-desc">Tiêu đề, mô tả, mức lương, hạn nộp, trạng thái (DRAFT/ACTIVE/CLOSED).</div>
+              </div>
+
+              <div class="erd-table-pill" data-theory="applications" title="Nhấn để xem chi tiết lý thuyết bảng applications">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">5. applications</span>
+                  <span class="erd-table-rel">users (1-N) jobs</span>
+                </div>
+                <div class="erd-table-desc">Đơn ứng tuyển, file CV, cover letter, status và unique constraint (student_id, job_id).</div>
+              </div>
+
+              <div class="erd-table-pill" data-theory="jobs" title="Nhấn để xem chi tiết lý thuyết bảng saved_jobs">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">6. saved_jobs</span>
+                  <span class="erd-table-rel">users (1-N) jobs</span>
+                </div>
+                <div class="erd-table-desc">Danh sách công việc sinh viên đánh dấu yêu thích.</div>
+              </div>
+
+              <div class="erd-table-pill" data-theory="notifications" title="Nhấn để xem chi tiết lý thuyết bảng notifications">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">7. notifications</span>
+                  <span class="erd-table-rel">N - 1 users</span>
+                </div>
+                <div class="erd-table-desc">Thông báo hệ thống tự động khi trạng thái đơn ứng tuyển cập nhật.</div>
+              </div>
+
+              <div class="erd-table-pill" data-theory="ai" title="Nhấn để xem chi tiết lý thuyết bảng chat_messages">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">8. chat_messages</span>
+                  <span class="erd-table-rel">N - 1 users</span>
+                </div>
+                <div class="erd-table-desc">Lịch sử hội thoại chatbot tư vấn nghề nghiệp với AI.</div>
+              </div>
+
+              <div class="erd-table-pill" data-theory="ai" title="Nhấn để xem chi tiết lý thuyết bảng cv_analyses">
+                <div class="erd-table-top">
+                  <span class="erd-table-name">9. cv_analyses</span>
+                  <span class="erd-table-rel">N - 1 users</span>
+                </div>
+                <div class="erd-table-desc">Điểm số AI score & đánh giá cải thiện cấu trúc CV ứng viên.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 07: BẢO MẬT & LUỒNG XÁC THỰC AUTH & RBAC (THÁI)
+           ==================================================================== -->
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="slide-badge" style="margin-bottom: 0;">06 · SECURITY & AUTHENTICATION</div>
+            <button class="theory-badge-btn" data-theory="auth" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết JWT & RBAC</button>
+          </div>
+          <h2 class="slide-title" style="margin-top: 8px;">Luồng Xác Thực JWT & Phân Quyền Vai Trò (RBAC)</h2>
+          <p class="slide-subtitle">Cơ chế bảo mật không trạng thái (Stateless) kết hợp hai tầng bảo vệ Frontend & Backend</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="auth-flow-grid">
+            <div class="flow-step interactive-card">
+              <span class="flow-step-num">BƯỚC 01</span>
+              <h4 class="flow-step-title">Client Submit Form</h4>
+              <p class="flow-step-desc">Người dùng nhập email & password trên form split-screen Figma. auth.js validate cú pháp trước khi fetch API.</p>
+              <span class="flow-step-tech">POST /api/auth/login</span>
+            </div>
+
+            <div class="flow-step interactive-card">
+              <span class="flow-step-num">BƯỚC 02</span>
+              <h4 class="flow-step-title">Backend Verify Bcrypt</h4>
+              <p class="flow-step-desc">Truy vấn <code>User</code> theo email. Sử dụng Bcrypt đối soát hash password. Kiểm tra tài khoản có bị khóa (<code>is_locked</code>).</p>
+              <span class="flow-step-tech">bcrypt.checkpw()</span>
+            </div>
+
+            <div class="flow-step interactive-card">
+              <span class="flow-step-num">BƯỚC 03</span>
+              <h4 class="flow-step-title">Cấp Phát Access Token</h4>
+              <p class="flow-step-desc">Tạo JWT Token (HS256) chứa payload: <code>sub</code> (user_id), <code>role</code> và thời hạn <code>exp</code>.</p>
+              <span class="flow-step-tech">create_access_token()</span>
+            </div>
+
+            <div class="flow-step interactive-card">
+              <span class="flow-step-num">BƯỚC 04</span>
+              <h4 class="flow-step-title">Route Guard Chặn Quyền</h4>
+              <p class="flow-step-desc">Client lưu token vào localStorage. <code>auth-guard.js</code> điều hướng trang đúng vai trò; Backend chặn 403 nếu cố truy cập trái phép.</p>
+              <span class="flow-step-tech">require_roles() &rarr; 403</span>
+            </div>
+          </div>
+
+          <div class="security-highlights">
+            <div class="sec-pill interactive-card">
+              <span style="font-size: 20px;">🔒</span>
+              <div>
+                <strong>Băm Mật Khẩu Bcrypt</strong>
+                <span>Tự động sinh Salt ngẫu nhiên, không lưu mật khẩu gốc.</span>
+              </div>
+            </div>
+
+            <div class="sec-pill interactive-card">
+              <span style="font-size: 20px;">🛡️</span>
+              <div>
+                <strong>Bảo Vệ 2 Tầng (Two-tier Guard)</strong>
+                <span>Frontend ẩn UI; Backend deps.py chặn đứng mã 403.</span>
+              </div>
+            </div>
+
+            <div class="sec-pill interactive-card">
+              <span style="font-size: 20px;">⚡</span>
+              <div>
+                <strong>Stateless Khả Mở Cao</strong>
+                <span>Server không tốn RAM lưu session, dễ dàng scale Cloud.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 08: QUẢN LÝ TIN TUYỂN DỤNG & CRONJOB ĐÓNG TIN (VIỆT)
+           ==================================================================== -->
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="slide-badge" style="margin-bottom: 0;">07 · JOB MANAGEMENT & AUTOMATION</div>
+            <button class="theory-badge-btn" data-theory="jobs" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết Jobs & Indexes</button>
+          </div>
+          <h2 class="slide-title" style="margin-top: 8px;">Vòng Đời Tin Tuyển Dụng & Bộ Lập Lịch Tự Động</h2>
+          <p class="slide-subtitle">Cơ chế tối ưu hóa truy vấn tìm kiếm và tự động hóa xử lý tin đăng quá hạn</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="pain-card accent-purple interactive-card">
+                <h3>Vòng Đời Trạng Thái Tin Tuyển Dụng</h3>
+                <p>Tin bắt đầu từ <code>DRAFT</code> khi DN soạn thảo &rarr; chuyển sang <code>ACTIVE</code> sau khi Admin duyệt &rarr; chuyển thành <code>EXPIRED</code> hoặc <code>CLOSED</code> khi hết hạn hoặc đủ chỉ tiêu.</p>
+                <div class="pain-stats">
+                  <span class="num" style="color: #a78bfa;">3 Trạng Thái</span>
+                  <span class="desc">Kiểm soát vòng đời tin chặt chẽ</span>
+                </div>
+              </div>
+
+              <div class="pain-card accent-amber interactive-card">
+                <h3>Đánh Chỉ Mục Kép (Composite Indexes)</h3>
+                <p>Tạo index trên <code>(status, deadline)</code> và <code>(employer_id, status)</code> giúp các thao tác lọc việc làm thực tập / part-time đạt tốc độ phản hồi tính bằng mili-giây.</p>
+                <div class="pain-stats">
+                  <span class="num" style="color: #f59e0b;">&lt; 50ms</span>
+                  <span class="desc">Thời gian phản hồi truy vấn danh sách tin</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <h4 style="font-size: 15px; color: #fff;">⏰ Bộ Lập Lịch Chạy Ngầm (APScheduler)</h4>
+                <span class="badge-fixed">Cronjob Active</span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+                Hệ thống tích hợp <code>BackgroundScheduler</code> gắn trực tiếp vào vòng đời FastAPI (Lifespan). Mỗi giờ một lần, hệ thống tự động gọi <code>close_expired_jobs()</code> để đóng các tin có hạn nộp trước ngày hiện tại.
+              </p>
+              <pre class="detail-code-block"><code># Đăng ký lịch chạy ngầm tự động mỗi giờ
+scheduler.add_job(
+    run_close_expired_jobs,
+    "cron",
+    minute=0
+)</code></pre>
+              <div style="font-size: 12px; color: var(--accent);">
+                💡 <em>Loại bỏ hoàn toàn tình trạng sinh viên nộp đơn vào các vị trí đã hết hạn từ lâu.</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 09: HỒ SƠ ỨNG VIÊN, DOANH NGHIỆP & DASHBOARD (THỐNG)
+           ==================================================================== -->
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="slide-badge" style="margin-bottom: 0;">08 · USER PROFILES & VISUALIZATION</div>
+            <button class="theory-badge-btn" data-theory="profiles" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết 1-1 Profile Pattern</button>
+          </div>
+          <h2 class="slide-title" style="margin-top: 8px;">Mô Hình Hồ Sơ Mở Rộng 1-1 & Trực Quan Hóa Ứng Tuyển</h2>
+          <p class="slide-subtitle">Chuẩn hóa dữ liệu theo đặc thù từng vai trò và biểu đồ theo dõi tiến độ nộp hồ sơ</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
+                <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">🎓 Hồ Sơ Sinh Viên (students_profile)</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
+                  Lưu trữ trường đại học, chuyên ngành, kỹ năng lập trình (skills), bio giới thiệu bản thân và nguyện vọng: <code>INTERNSHIP</code>, <code>PART_TIME</code> hoặc <code>BOTH</code>.
+                </p>
+              </div>
+
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
+                <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">🏢 Hồ Sơ Doanh Nghiệp (employers_profile)</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
+                  Lưu tên công ty, mã số thuế, địa chỉ trụ sở, link website, mô tả văn hóa và endpoint upload logo công ty phục vụ hiển thị card tuyển dụng.
+                </p>
+              </div>
+            </div>
+
+            <div style="background: rgba(89,78,167,0.12); border: 1px solid rgba(167,139,250,0.3); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <h4 style="font-size: 15px; color: #fff;">📊 Dashboard Trực Quan Bằng Chart.js</h4>
+                <span class="meta-pill" style="font-size: 11px;">Doughnut Chart</span>
+              </div>
+              <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">
+                Trang "Việc làm của tôi" của sinh viên tích hợp biểu đồ tròn hiển thị phân bổ trạng thái đơn: Chờ duyệt, Đã xem, Mời phỏng vấn, Trúng tuyển và Từ chối.
+              </p>
+              <div style="background: #0f172a; border-radius: 10px; padding: 16px; display: flex; justify-content: space-around; text-align: center;">
+                <div><span style="color: #f59e0b; font-weight: bold; font-size: 18px;">Pending</span><br><span style="font-size: 11px; color: #94a3b8;">Chờ duyệt</span></div>
+                <div><span style="color: #3b82f6; font-weight: bold; font-size: 18px;">Interview</span><br><span style="font-size: 11px; color: #94a3b8;">Phỏng vấn</span></div>
+                <div><span style="color: #10b981; font-weight: bold; font-size: 18px;">Accepted</span><br><span style="font-size: 11px; color: #94a3b8;">Trúng tuyển</span></div>
+                <div><span style="color: #ef4444; font-weight: bold; font-size: 18px;">Rejected</span><br><span style="font-size: 11px; color: #94a3b8;">Từ chối</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 10: QUY TRÌNH NỘP HỒ SƠ & BẢO MẬT ĐƠN ỨNG TUYỂN (DOANH)
+           ==================================================================== -->
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="slide-badge" style="margin-bottom: 0;">09 · APPLICATIONS & SECURITY REVIEW</div>
+            <button class="theory-badge-btn" data-theory="applications" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết State Machine & Constraint</button>
+          </div>
+          <h2 class="slide-title" style="margin-top: 8px;">Quy Trình Ứng Tuyển & Rà Soát Toàn Vẹn Dữ Liệu</h2>
+          <p class="slide-subtitle">Ràng buộc duy nhất chống spam hồ sơ và máy trạng thái xử lý ứng viên tuần tự</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center;">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
+                <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">🛡️ Ràng Buộc Khóa Duy Nhất (Unique Constraint)</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
+                  Bảng <code>applications</code> thiết lập ràng buộc <code>UniqueConstraint("job_id", "student_id")</code>. Ngăn chặn triệt để hành vi sinh viên spam gửi nhiều đơn cho cùng một tin tuyển dụng.
+                </p>
+              </div>
+
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
+                <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">🔄 Máy Trạng Thái Đơn Ứng Tuyển (State Machine)</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
+                  Luồng trạng thái được kiểm soát tuần tự: <code>pending &rarr; reviewed &rarr; interview &rarr; accepted / rejected</code>. Hệ thống từ chối các thao tác chuyển trạng thái nhảy cóc phi logic.
+                </p>
+              </div>
+            </div>
+
+            <div class="roster-card" style="padding: 22px;">
+              <h4 style="font-size: 15px; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <span>🔒 Rà Soát Bảo Mật Đơn Tuyển Tuyển</span>
+              </h4>
+              <ul class="eco-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Chỉ Doanh nghiệp sở hữu tin đăng mới có quyền xem thông tin và tải file CV của ứng viên.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Sinh viên chỉ xem được danh sách đơn do chính tài khoản mình đã nộp.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Validation dung lượng và định dạng file CV an toàn trước khi lưu trữ vào hệ thống.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 11: TRUNG TÂM THÔNG BÁO REALTIME (CÚC)
+           ==================================================================== -->
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="slide-badge" style="margin-bottom: 0;">10 · REALTIME NOTIFICATIONS</div>
+            <button class="theory-badge-btn" data-theory="notifications" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết Event-driven Notifications</button>
+          </div>
+          <h2 class="slide-title" style="margin-top: 8px;">Trung Tâm Thông Báo & Phản Hồi Trạng Thái</h2>
+          <p class="slide-subtitle">Cơ chế phát sinh sự kiện thông báo tự động và giao diện chuông thông báo tiện lợi</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
+                <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">🔔 Kích Hoạt Sự Kiện Tự Động</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
+                  Mỗi khi có hành động quan trọng (Ứng viên nộp đơn mới, DN mời phỏng vấn, đổi trạng thái), hệ thống tự động chèn bản ghi vào bảng <code>notifications</code>.
+                </p>
+              </div>
+
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
+                <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">⚡ Đếm Thông Báo Chưa Đọc (Unread Badge)</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
+                  Endpoint <code>/api/notifications/unread-count</code> giúp hiển thị số lượng badge đỏ trên Navbar và tự động cập nhật số đếm về 0 khi người dùng mở đọc.
+                </p>
+              </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                <strong style="color: #fff; font-size: 14px;">Mô Phỏng Popup Thông Báo</strong>
+                <span class="meta-pill" style="font-size: 11px;">Notification Center</span>
+              </div>
+              <div style="background: rgba(89,78,167,0.15); border: 1px solid rgba(167,139,250,0.3); border-radius: 8px; padding: 12px;">
+                <div style="font-size: 12.5px; font-weight: bold; color: #fff;">🎉 Bạn có lịch hẹn phỏng vấn mới!</div>
+                <div style="font-size: 11.5px; color: #cbd5e1; margin-top: 4px;">FPT Software đã chuyển đơn ứng tuyển vị trí Python Intern sang trạng thái Phỏng vấn.</div>
+                <div style="font-size: 10px; color: #94a3b8; margin-top: 6px;">10 phút trước · Chưa đọc</div>
+              </div>
+              <div style="background: rgba(255,255,255,0.03); border-radius: 8px; padding: 12px;">
+                <div style="font-size: 12.5px; font-weight: bold; color: #cbd5e1;">Đơn ứng tuyển đã được tiếp nhận</div>
+                <div style="font-size: 11.5px; color: #94a3b8; margin-top: 4px;">Nhà tuyển dụng VNG Corporation đã mở xem hồ sơ của bạn.</div>
+                <div style="font-size: 10px; color: #64748b; margin-top: 6px;">2 giờ trước · Đã đọc</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 12: TRỢ LÝ AI & PHÂN TÍCH CV (TRUNG)
+           ==================================================================== -->
+      <section class="slide" id="slide-12">
+        <div class="slide-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="slide-badge" style="margin-bottom: 0;">11 · AI ASSISTANT & CV PARSER</div>
+            <button class="theory-badge-btn" data-theory="ai" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết AI Gemini & CV Analysis</button>
+          </div>
+          <h2 class="slide-title" style="margin-top: 8px;">Tích Hợp Trí Tuệ Nhân Tạo (Google Gemini AI)</h2>
+          <p class="slide-subtitle">Trợ lý định hướng nghề nghiệp và mô hình phân tích chấm điểm CV ứng viên</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
+                <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">🤖 Chatbot Tư Vấn Nghề Nghiệp (chat_messages)</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
+                  Sinh viên trò chuyện trực tiếp với Trợ lý AI trên giao diện <code>chat.html</code>. AI đóng vai trò chuyên gia hướng nghiệp, tư vấn viết CV và giải đáp thắc mắc phỏng vấn.
+                </p>
+              </div>
+
+              <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
+                <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">📄 Chấm Điểm CV Tự Động (cv_analyses)</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
+                  Mô hình đối sánh nội dung CV của sinh viên với yêu cầu của tin tuyển dụng, trả về điểm số phù hợp (Score) cùng các đề xuất cải thiện cụ thể.
+                </p>
+              </div>
+            </div>
+
+            <div class="roster-card" style="padding: 22px;">
+              <h4 style="font-size: 15px; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <span>✨ Cấu Trúc Bảng cv_analyses trong Database</span>
+              </h4>
+              <pre class="detail-code-block"><code>class CvAnalysis(Base):
+    __tablename__ = "cv_analyses"
+    id = Column(Integer, primary_key=True)
+    student_id = Column(Integer, ForeignKey("users.id"))
+    cv_file_url = Column(String(255), nullable=False)
+    score = Column(Float, nullable=True) # Điểm số
+    feedback = Column(Text, nullable=True) # Nhận xét AI
+    created_at = Column(DateTime, default=func.now())</code></pre>
+              <div style="font-size: 11.5px; color: #a78bfa; margin-top: 8px;">
+                💡 <em>Dữ liệu lưu trữ tập trung, phục vụ huấn luyện và cá nhân hóa gợi ý việc làm trong tương lai.</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 13: SHOWCASE GIAO DIỆN & LIVE DEMO
+           ==================================================================== -->
+      <section class="slide" id="slide-13">
+        <div class="slide-header">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="slide-badge" style="margin-bottom: 0;">12 · USER INTERFACE & DEMO</div>
+            <button class="theory-badge-btn" data-theory="admin" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết Quản Trị Admin</button>
+          </div>
+          <h2 class="slide-title" style="margin-top: 8px;">Trải Nghiệm Giao Diện Người Dùng & Sẵn Sàng Live Demo</h2>
+          <p class="slide-subtitle">Giao diện chuẩn Figma hiện đại, tối ưu trải nghiệm và trực quan hóa dữ liệu</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="showcase-grid">
+            <div class="browser-mockup">
+              <div class="browser-header">
+                <div class="browser-dots">
+                  <div class="browser-dot red"></div>
+                  <div class="browser-dot yellow"></div>
+                  <div class="browser-dot green"></div>
+                </div>
+                <div class="browser-address">
+                  <span>🔒</span> https://careerhub-zcbm.onrender.com/
+                </div>
+              </div>
+              <div class="browser-content">
+                <div class="screen-tabs">
+                  <button class="screen-tab-btn active" data-screen="auth">Đăng Nhập / Đăng Ký</button>
+                  <button class="screen-tab-btn" data-screen="jobs">Tìm Việc Làm</button>
+                  <button class="screen-tab-btn" data-screen="dashboard">Dashboard Ứng Viên</button>
+                  <button class="screen-tab-btn" data-screen="admin">Quản Trị Admin</button>
+                </div>
+
+                <div class="screen-preview-container" id="demo-preview-content">
+                  <div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; height: 100%; justify-content: center;">
+                    <span class="slide-badge" style="align-self: flex-start;">AUTH MODULE (FIGMA SPLIT-SCREEN)</span>
+                    <h4 style="font-size: 18px; color: #fff; font-weight: 700;">Đăng ký & Đăng nhập 2 Cột</h4>
+                    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">
+                      Giao diện đồng bộ nhận diện thương hiệu tím (#594ea7) chuẩn Figma: cột trái banner truyền cảm hứng, cột phải form nhập liệu có toggle password, role pills và validation mượt mà.
+                    </p>
+                    <div style="margin-top: 8px;">
+                      <a href="https://careerhub-zcbm.onrender.com/login.html" target="_blank" class="hud-btn" style="background: rgba(89, 78, 167, 0.4); border-color: #a78bfa;">
+                        Truy cập màn hình này ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-demo-box">
+              <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 16px; padding: 22px;">
+                <h3 style="font-size: 17px; color: #fff; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                  <span>🎬 Kịch Bản Trình Chiếu Trực Tiếp</span>
+                </h3>
+                <ol style="margin-left: 18px; font-size: 13px; color: #cbd5e1; line-height: 1.75;">
+                  <li><strong>Sinh viên:</strong> Tìm việc làm, lọc lương > 5 triệu & nộp đơn ứng tuyển.</li>
+                  <li><strong>Xem Dashboard:</strong> Kiểm tra biểu đồ trạng thái đơn nộp và lịch sử ứng tuyển.</li>
+                  <li><strong>Admin:</strong> Xem danh sách users, khóa/mở khóa tài khoản ngay lập tức.</li>
+                  <li><strong>Kiểm duyệt Tin:</strong> Duyệt bài đăng mới từ DRAFT sang ACTIVE.</li>
+                </ol>
+              </div>
+
+              <a href="https://careerhub-zcbm.onrender.com/login.html" target="_blank" class="demo-btn-big">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>MỞ LIVE DEMO TRÊN RENDER</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 14: KIỂM THỬ THỰC NGHIỆM & SỬA LỖI (QA & BUGS)
+           ==================================================================== -->
+      <section class="slide" id="slide-14">
+        <div class="slide-header">
+          <div class="slide-badge">13 · QUALITY ASSURANCE & FIXES</div>
+          <h2 class="slide-title">Kiểm Thử Thực Nghiệm & Xử Lý Sự Cố Hệ Thống</h2>
+          <p class="slide-subtitle">Cam kết tính tin cậy cao: 100% Test Case đạt chuẩn và tài liệu hóa chi tiết lỗi đã xử lý</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="test-summary-grid">
+            <div class="test-metric">
+              <span class="val green">33 / 33</span>
+              <span class="label">Test Cases Đạt Chuẩn (100%)</span>
+            </div>
+            <div class="test-metric">
+              <span class="val purple">12 Users</span>
+              <span class="label">Dữ Liệu Mẫu Đa Vai Trò (Seed)</span>
+            </div>
+            <div class="test-metric">
+              <span class="val cyan">25 Jobs</span>
+              <span class="label">Tin Tuyển Dụng Mẫu Nhiều Ngành</span>
+            </div>
+            <div class="test-metric">
+              <span class="val">30 Đơn</span>
+              <span class="label">Hồ Sơ Ứng Tuyển Kiểm Thử</span>
+            </div>
+          </div>
+
+          <div class="bugs-table-wrap">
+            <table class="bugs-table">
+              <thead>
+                <tr>
+                  <th>MÃ LỖI</th>
+                  <th>VỊ TRÍ FILE</th>
+                  <th>MÔ TẢ NGUYÊN NHÂN & CÁCH KHẮC PHỤC</th>
+                  <th>KẾT QUẢ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>BUG_01</strong></td>
+                  <td><code>backend/app/deps.py</code></td>
+                  <td>Logic kiểm tra tài khoản khóa bị đảo ngược: <code>if not user.is_locked</code> làm user bình thường bị chặn. Đã đảo lại chuẩn.</td>
+                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BUG_02</strong></td>
+                  <td><code>frontend/index.html</code></td>
+                  <td>Các nút Đăng nhập / Đăng ký trỏ vào <code>href="#"</code> gây chết liên kết. Đã đồng bộ sang <code>login.html</code> & <code>register.html</code>.</td>
+                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BUG_03</strong></td>
+                  <td><code>backend/app/security.py</code></td>
+                  <td>Hàm <code>verify_password()</code> thiếu try/except gây lỗi HTTP 500 khi gặp chuỗi hash sai định dạng. Đã bọc an toàn.</td>
+                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BUG_05</strong></td>
+                  <td><code>frontend/js/api.js</code></td>
+                  <td>URL API bị cố định localhost:8000 khiến bản Render không gọi được backend. Đã bổ sung cơ chế auto-detect theo cổng.</td>
+                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BUG_06</strong></td>
+                  <td><code>admin_job_services.py</code></td>
+                  <td>Admin vô tình phê duyệt được tin tuyển dụng đã quá hạn nộp hồ sơ. Đã thêm validator chặn deadline quá khứ.</td>
+                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 15: KẾT LUẬN & ĐỊNH HƯỚNG PHÁT TRIỂN
+           ==================================================================== -->
+      <section class="slide" id="slide-15">
+        <div class="slide-header">
+          <div class="slide-badge">14 · CONCLUSION & FUTURE ROADMAP</div>
+          <h2 class="slide-title">Bài Học Kinh Nghiệm & Định Hướng Phát Triển Tương Lai</h2>
+          <p class="slide-subtitle">Tổng kết chặng đường thực tập của Nhóm 4 và tầm nhìn nâng cấp nền tảng CareerHub</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="closing-layout">
+            <div class="closing-card">
+              <h3>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Kết Quả Đạt Được & Bài Học Nhóm</span>
+              </h3>
+              <ul class="closing-list">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Hoàn thành kiến trúc phân tầng chuẩn mực, vận hành thực tế ổn định trên môi trường Cloud Render.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Bài học sâu sắc về <strong>Code Review</strong>, quản lý xung đột mã nguồn (Git Conflict) và xây dựng tài liệu quy chuẩn API thống nhất.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Khả năng điều phối nhóm vượt qua các trở ngại về thời gian và sự gián đoạn tiến độ.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="closing-card">
+              <h3>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>Hướng Phát Triển Tương Lai (Roadmap)</span>
+              </h3>
+              <ul class="closing-list">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span><strong>AI CV Scanner:</strong> Hoàn thiện bảng <code>cv_analyses</code>, tự động phân tích điểm mạnh/yếu của CV ứng viên bằng Google Gemini Vision API.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span><strong>Realtime WebSocket:</strong> Nâng cấp thông báo và tin nhắn phỏng vấn trực tiếp giữa NTD và sinh viên.</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span><strong>Hệ Thống Gợi Ý Việc Làm:</strong> Đề xuất tin dựa trên hồ sơ kỹ năng của từng sinh viên.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; text-align: center; padding: 16px; background: rgba(89,78,167,0.2); border-radius: 12px; border: 1px solid rgba(167,139,250,0.3);">
+            <h3 style="font-size: 20px; font-weight: 800; color: #fff;">CẢM ƠN QUÝ THẦY CÔ & HỘI ĐỒNG ĐÃ LẮNG NGHE!</h3>
+            <p style="font-size: 13.5px; color: #cbd5e1; margin-top: 4px;">Nhóm 4 rất mong nhận được những góp ý và câu hỏi từ quý hội đồng để hoàn thiện dự án tốt hơn.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           HUD CONTROLLER BAR (Bottom Navigation, Timer, Shortcuts)
+           ==================================================================== -->
+      <footer class="slide-hud">
+        <div class="hud-progress-bar" id="hud-progress-bar"></div>
+
+        <div class="hud-left">
+          <div class="hud-counter">
+            <span class="curr" id="hud-curr-slide">01</span> / <span id="hud-total-slide">15</span>
+          </div>
+
+          <button class="hud-btn" id="btn-prev" title="Trang trước (Phím ← hoặc PageUp)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Trước</span>
+          </button>
+
+          <button class="hud-btn" id="btn-next" title="Trang tiếp (Phím →, Space hoặc PageDown)">
+            <span>Tiếp</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <button class="hud-btn" id="btn-overview" title="Xem tổng quan toàn bộ slide (Phím G)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Tổng quan (G)</span>
+          </button>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-timer" title="Bộ bấm giờ thuyết trình">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="timer-display">00:00</span>
+          </div>
+
+          <button class="hud-btn" id="btn-timer-toggle" style="padding: 4px 8px; font-size: 11px;">
+            Dừng
+          </button>
+
+          <button class="hud-btn" id="btn-fullscreen" title="Bật/Tắt Toàn màn hình (Phím F)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            <span>F11 / F</span>
+          </button>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- GRID OVERVIEW MODAL (G Key) -->
+  <div id="grid-overview">
+    <div class="grid-header">
+      <h3 style="font-size: 18px; font-weight: 700; color: #fff;">TỔNG QUAN TẤT CẢ 15 SLIDE (Nhấn phím số hoặc click để nhảy nhanh)</h3>
+      <button class="hud-btn" id="btn-close-overview">✕ Đóng (Esc)</button>
+    </div>
+    <div class="grid-cards" id="grid-cards-container"></div>
+  </div>
+
+  <!-- ERD FULLSCREEN IMAGE MODAL -->
+  <div id="erd-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 2000; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;">
+    <img src="assets/img/erd_mysql.jpg" alt="ERD Fullscreen" style="max-width: 95vw; max-height: 95vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.8);">
+    <div style="position: absolute; top: 20px; right: 20px; color: #fff; font-size: 13px; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 6px;">✕ Nhấp chuột bất kỳ đâu để đóng</div>
+  </div>
+
+  <!-- GLOBAL THEORY / KNOWLEDGE POPUP MODAL (Dành cho hiệu ứng click nhảy ra lý thuyết) -->
+  <div id="theory-modal">
+    <div class="theory-modal-card">
+      <div class="theory-modal-header">
+        <div class="theory-modal-title" id="theory-modal-title">
+          <span>📚 KIẾN TRÚC & LÝ THUYẾT CHUYÊN SÂU</span>
+        </div>
+        <button class="theory-modal-close" id="theory-modal-close" title="Đóng (Esc)">✕</button>
+      </div>
+      <div class="theory-modal-body" id="theory-modal-body">
+        <!-- Nội dung sẽ được slide.js điền động khi nhấn vào từng module -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/slide.js"></script>
+</body>
+</html>
