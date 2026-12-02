@@ -624,19 +624,19 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
             <div style="display: flex; flex-direction: column; gap: 12px;">
               <div class="pain-card accent-purple interactive-card">
                 <h3>Vòng Đời Trạng Thái Tin Tuyển Dụng</h3>
-                <p>Tin bắt đầu từ <code>DRAFT</code> khi DN soạn thảo &rarr; chuyển sang <code>ACTIVE</code> sau khi Admin duyệt &rarr; chuyển thành <code>EXPIRED</code> hoặc <code>CLOSED</code> khi hết hạn hoặc đủ chỉ tiêu.</p>
+                <p>Tin bắt đầu từ <code>DRAFT</code> (chờ duyệt) &rarr; <code>ACTIVE</code> (đang mở) &rarr; có thể tạm ẩn <code>PAUSED</code>, đóng chủ động <code>CLOSED</code> hoặc quá hạn <code>EXPIRED</code>.</p>
                 <div class="pain-stats">
-                  <span class="num" style="color: #a78bfa;">3 Trạng Thái</span>
-                  <span class="desc">Kiểm soát vòng đời tin chặt chẽ</span>
+                  <span class="num" style="color: #a78bfa;">5 Trạng Thái</span>
+                  <span class="desc">DRAFT · ACTIVE · PAUSED · CLOSED · EXPIRED</span>
                 </div>
               </div>
 
               <div class="pain-card accent-amber interactive-card">
-                <h3>Đánh Chỉ Mục Kép (Composite Indexes)</h3>
-                <p>Tạo index trên <code>(status, deadline)</code> và <code>(employer_id, status)</code> giúp các thao tác lọc việc làm thực tập / part-time đạt tốc độ phản hồi tính bằng mili-giây.</p>
+                <h3>Đánh Chỉ Mục Trên Bảng <code>jobs</code></h3>
+                <p>Thiết lập trên bảng <strong><code>jobs</code></strong> gồm 2 chỉ mục kép <code>(status, deadline)</code>, <code>(employer_id, status)</code> và chỉ mục <code>(job_type)</code> để tối ưu truy vấn lọc tin.</p>
                 <div class="pain-stats">
-                  <span class="num" style="color: #f59e0b;">&lt; 50ms</span>
-                  <span class="desc">Thời gian phản hồi truy vấn danh sách tin</span>
+                  <span class="num" style="color: #f59e0b;">3 Indexes</span>
+                  <span class="desc">Tối ưu lọc &amp; tìm kiếm trên bảng jobs</span>
                 </div>
               </div>
             </div>
