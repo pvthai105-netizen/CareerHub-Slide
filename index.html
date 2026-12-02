@@ -267,11 +267,88 @@
       </section>
 
       <!-- ====================================================================
-           SLIDE 04: KIẾN TRÚC TỔNG THỂ & TECH STACK
+           SLIDE 04: LUỒNG VÒNG ĐỜI TIN TUYỂN DỤNG & ỨNG TUYỂN (CORE FLOW)
            ==================================================================== -->
       <section class="slide" id="slide-4">
         <div class="slide-header">
-          <div class="slide-badge">03 · SYSTEM ARCHITECTURE</div>
+          <div class="slide-badge">03 · CORE BUSINESS FLOW</div>
+          <h2 class="slide-title">Luồng Vòng Đời Tin Tuyển Dụng &amp; Ứng Tuyển (Core Flow)</h2>
+          <p class="slide-subtitle">Luồng xương sống kết nối 3 vai trò Nhà tuyển dụng &harr; Quản trị viên &harr; Sinh viên trên cùng nền tảng FastAPI + DB</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: stretch;">
+            <div class="interactive-card" style="background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.3); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+              <span class="meta-pill" style="align-self: flex-start; font-size: 11px; border-color: #a78bfa; color: #c4b5fd;">BƯỚC 1 · EMPLOYER</span>
+              <h4 style="font-size: 14.5px; color: #fff; margin: 0;">Tạo Hồ Sơ &amp; Đăng Tin</h4>
+              <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+                DN hoàn thiện hồ sơ (<code>/employers/me</code>) và tạo tin tuyển dụng mới (<code>POST /jobs</code>).
+              </p>
+              <div style="margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 11.5px; color: #f59e0b;">
+                &rarr; Lưu với <code>status = DRAFT</code>
+              </div>
+            </div>
+
+            <div class="interactive-card" style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+              <span class="meta-pill" style="align-self: flex-start; font-size: 11px; border-color: #38bdf8; color: #7dd3fc;">BƯỚC 2 · ADMIN</span>
+              <h4 style="font-size: 14.5px; color: #fff; margin: 0;">Kiểm Duyệt Tin Đăng</h4>
+              <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+                Admin duyệt tin (<code>/api/admin/jobs/{id}/approve</code>). Hệ thống kiểm tra <code>deadline &ge; hôm nay</code>.
+              </p>
+              <div style="margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 11.5px; color: #10b981;">
+                &rarr; Đổi <code>ACTIVE</code> + Báo DN
+              </div>
+            </div>
+
+            <div class="interactive-card" style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+              <span class="meta-pill" style="align-self: flex-start; font-size: 11px; border-color: #10b981; color: #6ee7b7;">BƯỚC 3 · STUDENT</span>
+              <h4 style="font-size: 14.5px; color: #fff; margin: 0;">Tìm Việc &amp; Gợi Ý AI</h4>
+              <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+                Sinh viên lọc tin <code>ACTIVE</code> còn hạn (<code>/jobs</code>) hoặc tìm việc thông minh bằng Gemini AI.
+              </p>
+              <div style="margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 11.5px; color: #38bdf8;">
+                &rarr; Lưu tin / Phân tích CV
+              </div>
+            </div>
+
+            <div class="interactive-card" style="background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+              <span class="meta-pill" style="align-self: flex-start; font-size: 11px; border-color: #f59e0b; color: #fcd34d;">BƯỚC 4 · STUDENT</span>
+              <h4 style="font-size: 14.5px; color: #fff; margin: 0;">Nộp Đơn Ứng Tuyển</h4>
+              <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+                Nộp CV + thư giới thiệu. Ràng buộc <code>Unique(job_id, student_id)</code> chống nộp trùng 2 lần.
+              </p>
+              <div style="margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 11.5px; color: #c4b5fd;">
+                &rarr; Lưu <code>pending</code> + Báo DN
+              </div>
+            </div>
+
+            <div class="interactive-card" style="background: rgba(236,72,153,0.08); border: 1px solid rgba(236,72,153,0.3); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+              <span class="meta-pill" style="align-self: flex-start; font-size: 11px; border-color: #f472b6; color: #f9a8d4;">BƯỚC 5 · EMPLOYER</span>
+              <h4 style="font-size: 14.5px; color: #fff; margin: 0;">Xét Duyệt &amp; Phản Hồi</h4>
+              <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+                DN xem CV và chuyển trạng thái: mời <code>interview</code> (&rarr; <code>accepted</code>/<code>rejected</code>) hoặc từ chối thẳng.
+              </p>
+              <div style="margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12); font-size: 11.5px; color: #10b981;">
+                &rarr; Báo trạng thái cho SV
+              </div>
+            </div>
+          </div>
+
+          <div class="mission-banner" style="margin-top: 18px;">
+            <div>
+              <strong>🔔 Đồng Bộ Thông Báo Tự Động:</strong>
+              <span> Mọi chuyển đổi quan trọng (Admin duyệt tin, Sinh viên nộp đơn, DN cập nhật kết quả) đều tự động tạo bản ghi trong bảng <code>notifications</code> và cập nhật realtime trên thanh điều hướng.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 04: KIẾN TRÚC TỔNG THỂ & TECH STACK
+           ==================================================================== -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div class="slide-badge">04 · SYSTEM ARCHITECTURE</div>
           <h2 class="slide-title">Mô Hình Kiến Trúc Hệ Thống & Tech Stack</h2>
           <p class="slide-subtitle">Thiết kế phân tách rõ ràng giữa giao diện Client và hạ tầng Backend RESTful API</p>
         </div>
@@ -349,9 +426,9 @@
       <!-- ====================================================================
            SLIDE 05: CẤU TRÚC PHÂN TẦNG NGHIỆP VỤ (CLEAN LAYERING)
            ==================================================================== -->
-      <section class="slide" id="slide-5">
+      <section class="slide" id="slide-6">
         <div class="slide-header">
-          <div class="slide-badge">04 · BACKEND ARCHITECTURE</div>
+          <div class="slide-badge">05 · BACKEND ARCHITECTURE</div>
           <h2 class="slide-title">Cấu Trúc Tầng Nghiệp Vụ Chuyên Sâu (Clean Architecture)</h2>
           <p class="slide-subtitle">Nguyên tắc tách biệt trách nhiệm (Separation of Concerns) – Nhấn vào từng tầng để xem code</p>
         </div>
@@ -443,9 +520,9 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
       <!-- ====================================================================
            SLIDE 06: ERD DATABASE - TRỰC QUAN TỰ VẼ 9 BẢNG BẰNG HTML/CSS/SVG SIÊU NÉT
            ==================================================================== -->
-      <section class="slide" id="slide-6">
+      <section class="slide" id="slide-7">
         <div class="slide-header">
-          <div class="slide-badge">05 · DATABASE DESIGN</div>
+          <div class="slide-badge">06 · DATABASE DESIGN</div>
           <h2 class="slide-title">Sơ Đồ Thực Thể Quan Hệ (ERD - 9 Bảng Chuẩn Hóa)</h2>
           <p class="slide-subtitle">Mô hình thực tế từ MySQL Workbench với bảng `users` làm hạt nhân trung tâm (Nhấp vào ảnh để phóng to toàn màn hình)</p>
         </div>
@@ -537,10 +614,10 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
       <!-- ====================================================================
            SLIDE 07: BẢO MẬT & LUỒNG XÁC THỰC AUTH & RBAC (THÁI)
            ==================================================================== -->
-      <section class="slide" id="slide-7">
+      <section class="slide" id="slide-8">
         <div class="slide-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="slide-badge" style="margin-bottom: 0;">06 · SECURITY & AUTHENTICATION</div>
+            <div class="slide-badge" style="margin-bottom: 0;">07 · SECURITY & AUTHENTICATION</div>
             <button class="theory-badge-btn" data-theory="auth" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết JWT & RBAC</button>
           </div>
           <h2 class="slide-title" style="margin-top: 8px;">Luồng Xác Thực JWT & Phân Quyền Vai Trò (RBAC)</h2>
@@ -609,10 +686,10 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
       <!-- ====================================================================
            SLIDE 08: QUẢN LÝ TIN TUYỂN DỤNG & CRONJOB ĐÓNG TIN (VIỆT)
            ==================================================================== -->
-      <section class="slide" id="slide-8">
+      <section class="slide" id="slide-9">
         <div class="slide-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="slide-badge" style="margin-bottom: 0;">07 · JOB MANAGEMENT & AUTOMATION</div>
+            <div class="slide-badge" style="margin-bottom: 0;">08 · JOB MANAGEMENT & AUTOMATION</div>
             <button class="theory-badge-btn" data-theory="jobs" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết Jobs & Indexes</button>
           </div>
           <h2 class="slide-title" style="margin-top: 8px;">Vòng Đời Tin Tuyển Dụng & Bộ Lập Lịch Tự Động</h2>
@@ -666,10 +743,10 @@ scheduler.add_job(
       <!-- ====================================================================
            SLIDE 09: HỒ SƠ ỨNG VIÊN, DOANH NGHIỆP & DASHBOARD (THỐNG)
            ==================================================================== -->
-      <section class="slide" id="slide-9">
+      <section class="slide" id="slide-10">
         <div class="slide-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="slide-badge" style="margin-bottom: 0;">08 · USER PROFILES & VISUALIZATION</div>
+            <div class="slide-badge" style="margin-bottom: 0;">09 · USER PROFILES & VISUALIZATION</div>
             <button class="theory-badge-btn" data-theory="profiles" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết 1-1 Profile Pattern</button>
           </div>
           <h2 class="slide-title" style="margin-top: 8px;">Mô Hình Hồ Sơ Mở Rộng 1-1 & Trực Quan Hóa Ứng Tuyển</h2>
@@ -702,11 +779,12 @@ scheduler.add_job(
               <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">
                 Trang "Việc làm của tôi" của sinh viên tích hợp biểu đồ tròn hiển thị phân bổ trạng thái đơn: Chờ duyệt, Đã xem, Mời phỏng vấn, Trúng tuyển và Từ chối.
               </p>
-              <div style="background: #0f172a; border-radius: 10px; padding: 16px; display: flex; justify-content: space-around; text-align: center;">
-                <div><span style="color: #f59e0b; font-weight: bold; font-size: 18px;">Pending</span><br><span style="font-size: 11px; color: #94a3b8;">Chờ duyệt</span></div>
-                <div><span style="color: #3b82f6; font-weight: bold; font-size: 18px;">Interview</span><br><span style="font-size: 11px; color: #94a3b8;">Phỏng vấn</span></div>
-                <div><span style="color: #10b981; font-weight: bold; font-size: 18px;">Accepted</span><br><span style="font-size: 11px; color: #94a3b8;">Trúng tuyển</span></div>
-                <div><span style="color: #ef4444; font-weight: bold; font-size: 18px;">Rejected</span><br><span style="font-size: 11px; color: #94a3b8;">Từ chối</span></div>
+              <div style="background: #0f172a; border-radius: 10px; padding: 14px 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; text-align: center;">
+                <div><span style="color: #f59e0b; font-weight: bold; font-size: 16px;">Pending</span><br><span style="font-size: 11px; color: #94a3b8;">Chờ duyệt</span></div>
+                <div><span style="color: #a78bfa; font-weight: bold; font-size: 16px;">Reviewed</span><br><span style="font-size: 11px; color: #94a3b8;">Đã xem</span></div>
+                <div><span style="color: #3b82f6; font-weight: bold; font-size: 16px;">Interview</span><br><span style="font-size: 11px; color: #94a3b8;">Phỏng vấn</span></div>
+                <div><span style="color: #10b981; font-weight: bold; font-size: 16px;">Accepted</span><br><span style="font-size: 11px; color: #94a3b8;">Trúng tuyển</span></div>
+                <div><span style="color: #ef4444; font-weight: bold; font-size: 16px;">Rejected</span><br><span style="font-size: 11px; color: #94a3b8;">Từ chối</span></div>
               </div>
             </div>
           </div>
@@ -716,10 +794,10 @@ scheduler.add_job(
       <!-- ====================================================================
            SLIDE 10: QUY TRÌNH NỘP HỒ SƠ & BẢO MẬT ĐƠN ỨNG TUYỂN (DOANH)
            ==================================================================== -->
-      <section class="slide" id="slide-10">
+      <section class="slide" id="slide-11">
         <div class="slide-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="slide-badge" style="margin-bottom: 0;">09 · APPLICATIONS & SECURITY REVIEW</div>
+            <div class="slide-badge" style="margin-bottom: 0;">10 · APPLICATIONS & SECURITY REVIEW</div>
             <button class="theory-badge-btn" data-theory="applications" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết State Machine & Constraint</button>
           </div>
           <h2 class="slide-title" style="margin-top: 8px;">Quy Trình Ứng Tuyển & Rà Soát Toàn Vẹn Dữ Liệu</h2>
@@ -739,14 +817,14 @@ scheduler.add_job(
               <div class="interactive-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px;">
                 <h4 style="font-size: 15px; color: #fff; margin-bottom: 8px;">🔄 Máy Trạng Thái Đơn Ứng Tuyển (State Machine)</h4>
                 <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5;">
-                  Luồng trạng thái được kiểm soát tuần tự: <code>pending &rarr; reviewed &rarr; interview &rarr; accepted / rejected</code>. Hệ thống từ chối các thao tác chuyển trạng thái nhảy cóc phi logic.
+                  Kiểm soát chuyển trạng thái hợp lệ: từ <code>pending</code> có thể mời phỏng vấn (<code>interview</code>) <strong>hoặc từ chối thẳng</strong> (<code>rejected</code>) nếu chưa phù hợp, không ép buộc mọi hồ sơ phải qua phỏng vấn; chỉ từ <code>interview</code> mới được duyệt <code>accepted</code> (chặn nhảy cóc). Sinh viên có thể chủ động rút đơn (<code>withdrawn</code>) khi đang chờ.
                 </p>
               </div>
             </div>
 
             <div class="roster-card" style="padding: 22px;">
               <h4 style="font-size: 15px; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <span>🔒 Rà Soát Bảo Mật Đơn Tuyển Tuyển</span>
+                <span>🔒 Rà Soát Bảo Mật Đơn Ứng Tuyển</span>
               </h4>
               <ul class="eco-features">
                 <li>
@@ -770,10 +848,10 @@ scheduler.add_job(
       <!-- ====================================================================
            SLIDE 11: TRUNG TÂM THÔNG BÁO REALTIME (CÚC)
            ==================================================================== -->
-      <section class="slide" id="slide-11">
+      <section class="slide" id="slide-12">
         <div class="slide-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="slide-badge" style="margin-bottom: 0;">10 · REALTIME NOTIFICATIONS</div>
+            <div class="slide-badge" style="margin-bottom: 0;">11 · REALTIME NOTIFICATIONS</div>
             <button class="theory-badge-btn" data-theory="notifications" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết Event-driven Notifications</button>
           </div>
           <h2 class="slide-title" style="margin-top: 8px;">Trung Tâm Thông Báo & Phản Hồi Trạng Thái</h2>
@@ -821,10 +899,10 @@ scheduler.add_job(
       <!-- ====================================================================
            SLIDE 12: TRỢ LÝ AI & PHÂN TÍCH CV (TRUNG)
            ==================================================================== -->
-      <section class="slide" id="slide-12">
+      <section class="slide" id="slide-13">
         <div class="slide-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="slide-badge" style="margin-bottom: 0;">11 · AI ASSISTANT & CV PARSER</div>
+            <div class="slide-badge" style="margin-bottom: 0;">12 · AI ASSISTANT & CV PARSER</div>
             <button class="theory-badge-btn" data-theory="ai" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết AI Gemini & CV Analysis</button>
           </div>
           <h2 class="slide-title" style="margin-top: 8px;">Tích Hợp Trí Tuệ Nhân Tạo (Google Gemini AI)</h2>
@@ -872,10 +950,10 @@ scheduler.add_job(
       <!-- ====================================================================
            SLIDE 13: SHOWCASE GIAO DIỆN & LIVE DEMO
            ==================================================================== -->
-      <section class="slide" id="slide-13">
+      <section class="slide" id="slide-14">
         <div class="slide-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <div class="slide-badge" style="margin-bottom: 0;">12 · USER INTERFACE & DEMO</div>
+            <div class="slide-badge" style="margin-bottom: 0;">13 · USER INTERFACE & DEMO</div>
             <button class="theory-badge-btn" data-theory="admin" style="margin: 0;" title="Nhấp để xem chi tiết lý thuyết kiến trúc">📚 Xem Lý Thuyết Quản Trị Admin</button>
           </div>
           <h2 class="slide-title" style="margin-top: 8px;">Trải Nghiệm Giao Diện Người Dùng & Sẵn Sàng Live Demo</h2>
@@ -938,83 +1016,6 @@ scheduler.add_job(
                 <span>MỞ LIVE DEMO TRÊN RENDER</span>
               </a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           SLIDE 14: KIỂM THỬ THỰC NGHIỆM & SỬA LỖI (QA & BUGS)
-           ==================================================================== -->
-      <section class="slide" id="slide-14">
-        <div class="slide-header">
-          <div class="slide-badge">13 · QUALITY ASSURANCE & FIXES</div>
-          <h2 class="slide-title">Kiểm Thử Thực Nghiệm & Xử Lý Sự Cố Hệ Thống</h2>
-          <p class="slide-subtitle">Cam kết tính tin cậy cao: 100% Test Case đạt chuẩn và tài liệu hóa chi tiết lỗi đã xử lý</p>
-        </div>
-
-        <div class="slide-body">
-          <div class="test-summary-grid">
-            <div class="test-metric">
-              <span class="val green">33 / 33</span>
-              <span class="label">Test Cases Đạt Chuẩn (100%)</span>
-            </div>
-            <div class="test-metric">
-              <span class="val purple">12 Users</span>
-              <span class="label">Dữ Liệu Mẫu Đa Vai Trò (Seed)</span>
-            </div>
-            <div class="test-metric">
-              <span class="val cyan">25 Jobs</span>
-              <span class="label">Tin Tuyển Dụng Mẫu Nhiều Ngành</span>
-            </div>
-            <div class="test-metric">
-              <span class="val">30 Đơn</span>
-              <span class="label">Hồ Sơ Ứng Tuyển Kiểm Thử</span>
-            </div>
-          </div>
-
-          <div class="bugs-table-wrap">
-            <table class="bugs-table">
-              <thead>
-                <tr>
-                  <th>MÃ LỖI</th>
-                  <th>VỊ TRÍ FILE</th>
-                  <th>MÔ TẢ NGUYÊN NHÂN & CÁCH KHẮC PHỤC</th>
-                  <th>KẾT QUẢ</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>BUG_01</strong></td>
-                  <td><code>backend/app/deps.py</code></td>
-                  <td>Logic kiểm tra tài khoản khóa bị đảo ngược: <code>if not user.is_locked</code> làm user bình thường bị chặn. Đã đảo lại chuẩn.</td>
-                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
-                </tr>
-                <tr>
-                  <td><strong>BUG_02</strong></td>
-                  <td><code>frontend/index.html</code></td>
-                  <td>Các nút Đăng nhập / Đăng ký trỏ vào <code>href="#"</code> gây chết liên kết. Đã đồng bộ sang <code>login.html</code> & <code>register.html</code>.</td>
-                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
-                </tr>
-                <tr>
-                  <td><strong>BUG_03</strong></td>
-                  <td><code>backend/app/security.py</code></td>
-                  <td>Hàm <code>verify_password()</code> thiếu try/except gây lỗi HTTP 500 khi gặp chuỗi hash sai định dạng. Đã bọc an toàn.</td>
-                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
-                </tr>
-                <tr>
-                  <td><strong>BUG_05</strong></td>
-                  <td><code>frontend/js/api.js</code></td>
-                  <td>URL API bị cố định localhost:8000 khiến bản Render không gọi được backend. Đã bổ sung cơ chế auto-detect theo cổng.</td>
-                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
-                </tr>
-                <tr>
-                  <td><strong>BUG_06</strong></td>
-                  <td><code>admin_job_services.py</code></td>
-                  <td>Admin vô tình phê duyệt được tin tuyển dụng đã quá hạn nộp hồ sơ. Đã thêm validator chặn deadline quá khứ.</td>
-                  <td><span class="badge-fixed">Đã Khắc Phục</span></td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
