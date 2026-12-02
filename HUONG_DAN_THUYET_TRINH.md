@@ -13,9 +13,9 @@ Thư mục: `CareerHub-Slide/` nằm **độc lập** với repo dự án `Caree
      - **Phạm Văn Thái (Leader):** *Xác thực Auth, RBAC, Admin & Deploy*
      - **Vũ Quang Việt:** *Quản lý tin tuyển dụng & Cronjob đóng tin*
      - **Vũ Nhất Thống:** *Hồ sơ ứng viên, DN & Dashboard phân tích*
-     - **Mai Trọng Doanh:** *Đơn ứng tuyển & Rà soát bảo mật hệ thống*
-     - **Đặng Thị Thu Cúc:** *Thông báo Realtime & Luồng nộp hồ sơ*
-     - **Nguyễn Phạm Hoàng Trung:** *Trợ lý AI Gemini & Phân tích CV thông minh*
+     - **Mai Trọng Doanh:** *Thiết kế CSDL (ERD) & Dashboard thống kê*
+     - **Đặng Thị Thu Cúc:** *Ứng tuyển, Quản lý đơn & Thông báo trạng thái*
+     - **Nguyễn Phạm Hoàng Trung:** *Trợ lý AI Gemini, Tìm việc AI & Phân tích CV*
    - Từng mảng công việc này được chia thành các slide chuyên biệt (Slide 7 đến Slide 12) để mỗi thành viên (hoặc bạn khi đại diện trình bày) đều có đất diễn và chiều sâu kỹ thuật.
 
 2. **Hiệu Ứng Tương Tác Lý Thuyết Chuyên Sâu (Theory Popups):**
