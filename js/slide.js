@@ -110,6 +110,99 @@
         <p><strong>Khóa Tài Khoản Tức Thì:</strong> Endpoint <code>PATCH /api/admin/users/{id}/status</code> cho phép Admin đảo cờ <code>is_locked</code>. Ngay trong request tiếp theo của user vi phạm, middleware <code>deps.py</code> sẽ từ chối với lỗi <strong>403 Tài khoản đã bị khóa</strong>.</p>
         <p><strong>Kiểm Duyệt Nội Dung Tin Tuyển Dụng:</strong> Chức năng Phê duyệt (Approve) và Ẩn tin (Hide). Được bảo vệ bởi validation chặn Admin không phê duyệt các tin đã quá hạn nộp hồ sơ.</p>
       `
+    },
+    'coreflow': {
+      title: '📊 Sơ Đồ Tuần Tự: Luồng Vòng Đời Tin Tuyển Dụng & Ứng Tuyển',
+      body: `
+        <p style="margin-bottom: 12px;">Đây là <strong>luồng xương sống</strong> kết nối cả 3 vai trò <strong>Employer ↔ Admin ↔ Student</strong> thông qua hệ thống <strong>FastAPI + Database</strong>:</p>
+        <div style="background: #0b1120; border: 1px solid rgba(148,163,184,0.22); border-radius: 12px; padding: 14px; overflow-x: auto;">
+          <svg viewBox="0 0 1000 520" width="100%" style="min-width: 740px; display: block; font-family: Inter, system-ui, sans-serif;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrowSolid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#cbd5e1"/>
+              </marker>
+              <marker id="arrowDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+              </marker>
+              <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+              </marker>
+            </defs>
+
+            <!-- Actors -->
+            <g transform="translate(115, 16)">
+              <circle cx="0" cy="18" r="14" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" stroke-width="1.6"/>
+              <circle cx="0" cy="14" r="4.5" fill="none" stroke="#c4b5fd" stroke-width="1.5"/>
+              <path d="M -7 25 C -7 20, 7 20, 7 25" fill="none" stroke="#c4b5fd" stroke-width="1.5"/>
+              <text x="0" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Nhà tuyển dụng (Employer)</text>
+            </g>
+            <g transform="translate(335, 16)">
+              <circle cx="0" cy="18" r="14" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.6"/>
+              <circle cx="0" cy="14" r="4.5" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>
+              <path d="M -7 25 C -7 20, 7 20, 7 25" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>
+              <text x="0" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Quản trị viên (Admin)</text>
+            </g>
+            <g transform="translate(555, 16)">
+              <circle cx="0" cy="18" r="14" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1.6"/>
+              <circle cx="0" cy="14" r="4.5" fill="none" stroke="#6ee7b7" stroke-width="1.5"/>
+              <path d="M -7 25 C -7 20, 7 20, 7 25" fill="none" stroke="#6ee7b7" stroke-width="1.5"/>
+              <text x="0" y="50" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Sinh viên (Student)</text>
+            </g>
+            <g transform="translate(775, 18)">
+              <rect x="-66" y="4" width="132" height="36" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+              <text x="0" y="27" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">FastAPI + DB</text>
+            </g>
+
+            <!-- Lifelines -->
+            <line x1="115" y1="78" x2="115" y2="500" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <line x1="335" y1="78" x2="335" y2="500" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <line x1="555" y1="78" x2="555" y2="500" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <line x1="775" y1="78" x2="775" y2="500" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+            <!-- Step 1 -->
+            <text x="445" y="98" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">1. Tạo hồ sơ công ty (/employers/me) &amp; Đăng tin (POST /jobs)</text>
+            <line x1="115" y1="108" x2="770" y2="108" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arrowSolid)"/>
+
+            <text x="445" y="132" text-anchor="middle" fill="#fbbf24" font-size="11.5">Lưu Job với status = DRAFT (Chờ duyệt)</text>
+            <line x1="775" y1="142" x2="120" y2="142" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDashed)"/>
+
+            <!-- Step 2 -->
+            <text x="555" y="170" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">2. Kiểm duyệt tin (/api/admin/jobs/{id}/approve)</text>
+            <line x1="335" y1="180" x2="770" y2="180" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arrowSolid)"/>
+
+            <!-- Self check deadline -->
+            <path d="M 775 196 H 808 V 222 H 780" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowAccent)"/>
+            <text x="816" y="213" fill="#7dd3fc" font-size="11" font-weight="600">Kiểm tra deadline ≥ hôm nay</text>
+            <text x="816" y="227" fill="#6ee7b7" font-size="11">→ Đổi status = ACTIVE</text>
+
+            <text x="445" y="248" text-anchor="middle" fill="#c4b5fd" font-size="11.5">Tạo Notification "Tin đã được duyệt"</text>
+            <line x1="775" y1="258" x2="120" y2="258" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDashed)"/>
+
+            <!-- Step 3 -->
+            <text x="665" y="286" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">3. Tìm kiếm / Lọc việc làm (/jobs) hoặc Tìm bằng AI</text>
+            <line x1="555" y1="296" x2="770" y2="296" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arrowSolid)"/>
+
+            <!-- Step 4 -->
+            <text x="665" y="326" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">4. Nộp đơn ứng tuyển + CV + Thư giới thiệu</text>
+            <line x1="555" y1="336" x2="770" y2="336" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arrowSolid)"/>
+
+            <!-- Self check Unique -->
+            <path d="M 775 352 H 808 V 378 H 780" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowAccent)"/>
+            <text x="816" y="368" fill="#fcd34d" font-size="11" font-weight="600">Unique(job_id, student_id)</text>
+            <text x="816" y="382" fill="#e2e8f0" font-size="11">→ Lưu status = pending</text>
+
+            <text x="445" y="404" text-anchor="middle" fill="#c4b5fd" font-size="11.5">Tạo Notification "Có ứng viên mới"</text>
+            <line x1="775" y1="414" x2="120" y2="414" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDashed)"/>
+
+            <!-- Step 5 -->
+            <text x="445" y="442" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">5. Xem CV &amp; cập nhật trạng thái (interview → accepted/rejected hoặc từ chối thẳng)</text>
+            <line x1="115" y1="452" x2="770" y2="452" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arrowSolid)"/>
+
+            <text x="665" y="476" text-anchor="middle" fill="#6ee7b7" font-size="11.5">Tạo Notification "Trạng thái đơn ứng tuyển đã thay đổi"</text>
+            <line x1="775" y1="486" x2="560" y2="486" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDashed)"/>
+          </svg>
+        </div>
+      `
     }
   };
 
